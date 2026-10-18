@@ -200,6 +200,7 @@ body.locked { overflow: hidden; height: 100svh; }
 .caps { font-family: var(--f-caps); font-size: clamp(20px, 5.6vw, 26px); letter-spacing: .04em; margin-top: 22px; }
 .names { display: flex; flex-direction: column; align-items: center; }
 .names .name { font-size: clamp(44px, 12.5vw, 60px); line-height: 1.15; }
+.cap-a { font-family: "Alex Brush", var(--f-script); font-size: .95em; } /* clearer capital A in names */
 .names .amp { font-size: clamp(36px, 10vw, 48px); line-height: 1.2; margin-top: 6px; }
 .names .parent {
   font-family: var(--f-serif);

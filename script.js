@@ -1,24 +1,24 @@
 // ===== Edit your invitation details here =====
 const CONFIG = {
   groom: "Husain",
-  bride: "Dr. Alisha",
+  bride: "Alisha",
   groomParents: "S/o Mr & Mrs Khairunnisa Abdul Habib Thekiya",
   brideParents: "D/o Mr & Mrs Shabana Shakil Memon",
   groomCity: "Mumbra Dist. Thane",
   brideCity: "Chiplun Dist. Ratnagiri",
   nikah: {
     dateText: "Saturday, 02 Jan 2027",
-    timeText: "4:00 pm to 8:00 pm",
-    venue: "Minara Masjid, Mumbai",
-    mapUrl: "https://share.google/co7MMW6MzE7HSqx4V",
-    start: "2027-01-02T16:00:00+05:30", // countdown target, Mumbai time (IST is +05:30)
+    timeText: "7:00 pm to 10:00 pm",
+    venue: "Baig Mohammad Hall, Mumbai",
+    mapUrl: "https://share.google/dLmMFAW1HQ3yvKJXS",
+    start: "2027-01-02T19:00:00+05:30", // countdown target, Mumbai time (IST is +05:30)
   },
   walima: {
     dateText: "Sunday, 03 Jan 2027",
-    timeText: "2:00 pm to 4:00 pm",
+    timeText: "1:00 pm to 4:00 pm",
     venue: "Kutchi Memon Hall, Mumbai",
     mapUrl: "https://share.google/dLmMFAW1HQ3yvKJXS",
-    start: "2027-01-03T14:00:00+05:30",
+    start: "2027-01-03T13:00:00+05:30",
   },
 };
 
@@ -49,6 +49,22 @@ document.querySelectorAll("[data-field-href]").forEach((el) => {
 });
 document.title = `${CONFIG.groom.split(" ")[0]} & ${CONFIG.bride.split(" ")[0]} · ${isWalimaOnly ? "Walima" : "Nikah"}`;
 
+// Great Vibes' capital A looks like a lowercase "a": draw it in Alex Brush instead
+document.querySelectorAll(".names .name").forEach((el) => {
+  const parts = el.textContent.split(/(?<![\p{L}])A/u); // "A" at the start of a word
+  if (parts.length < 2) return;
+  el.textContent = "";
+  parts.forEach((part, i) => {
+    if (i > 0) {
+      const a = document.createElement("span");
+      a.className = "cap-a";
+      a.textContent = "A";
+      el.append(a);
+    }
+    el.append(part);
+  });
+});
+
 // ===== Keep parent lines on one line =====
 // Shrink both lines to the same size so the longer one fits the arch
 const parentLines = [...document.querySelectorAll(".names .parent")];
@@ -78,7 +94,7 @@ const musicBtn = document.getElementById("musicBtn");
 const AUTO_OPEN_MS = 5000; // open by itself if the guest doesn't tap
 let opened = false;
 
-function openEnvelope() {
+function openEnvelope(byItself = false) {
   if (opened) return;
   opened = true;
   clearTimeout(autoOpenTimer);
@@ -104,12 +120,14 @@ function openEnvelope() {
     revealVisible();
     scrollArrow.hidden = false;
     updateArrow();
+    // Guest who tapped knows how to scroll; one who waited gets a guided tour
+    if (byItself) startAutoScroll();
   }, 1500);
   setTimeout(() => envelope.classList.add("gone"), 2400);
 }
 
-const autoOpenTimer = setTimeout(openEnvelope, AUTO_OPEN_MS);
-envelope.addEventListener("click", openEnvelope);
+const autoOpenTimer = setTimeout(() => openEnvelope(true), AUTO_OPEN_MS);
+envelope.addEventListener("click", () => openEnvelope());
 envelope.addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
@@ -133,6 +151,87 @@ function updateArrow() {
 }
 window.addEventListener("scroll", updateArrow, { passive: true });
 window.addEventListener("resize", updateArrow);
+
+// ===== Auto-scroll (only when the envelope opened by itself) =====
+// Moves to the next page after a pause. The guest's first own action
+// (touch, scroll, wheel, key) turns it off for the rest of the visit.
+const AUTO_SCROLL_MS = 5000; // wait on most pages
+const AUTO_SCROLL_LONG_MS = 8000; // wait on pages marked data-dwell="long" (event details)
+const REVEAL_MS = 1200; // let the page's text fade in before the wait starts
+const REST_OF_PAGE_MS = 2500; // wait after showing the rest of a page taller than the screen
+
+let autoScrollOn = false;
+let autoTimer = null;
+let ourScrollUntil = 0; // scroll events before this time are our own glide
+
+function startAutoScroll() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  autoScrollOn = true;
+  ["pointerdown", "touchstart", "wheel", "keydown"].forEach((type) =>
+    window.addEventListener(type, stopAutoScroll, { capture: true, passive: true })
+  );
+  window.addEventListener("scroll", onScrollWhileAuto, { passive: true });
+  document.addEventListener("visibilitychange", onVisibility);
+  scheduleNext(dwellFor(currentPage()));
+}
+
+function stopAutoScroll() {
+  if (!autoScrollOn) return;
+  autoScrollOn = false;
+  clearTimeout(autoTimer);
+  ["pointerdown", "touchstart", "wheel", "keydown"].forEach((type) =>
+    window.removeEventListener(type, stopAutoScroll, { capture: true })
+  );
+  window.removeEventListener("scroll", onScrollWhileAuto);
+  document.removeEventListener("visibilitychange", onVisibility);
+}
+
+// Scrolling we didn't cause (e.g. dragging the scrollbar) also counts as the guest taking over
+function onScrollWhileAuto() {
+  if (Date.now() > ourScrollUntil) stopAutoScroll();
+}
+
+// Pause while the guest is in another app; restart the full wait when they return
+function onVisibility() {
+  clearTimeout(autoTimer);
+  if (!document.hidden) scheduleNext(dwellFor(currentPage()));
+}
+
+function currentPage() {
+  return [...pages].reverse().find((p) => p.offsetTop <= window.scrollY + 10) || pages[0];
+}
+
+function dwellFor(page) {
+  return REVEAL_MS + (page.dataset.dwell === "long" ? AUTO_SCROLL_LONG_MS : AUTO_SCROLL_MS);
+}
+
+function scheduleNext(delay) {
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(advance, delay);
+}
+
+function advance() {
+  if (!autoScrollOn) return;
+  const page = currentPage();
+  const pageBottom = page.offsetTop + page.offsetHeight;
+  const viewBottom = window.scrollY + window.innerHeight;
+
+  if (pageBottom > viewBottom + 60) {
+    // Page is clearly taller than the screen: show the rest of it first
+    glideTo(pageBottom - window.innerHeight);
+    scheduleNext(REST_OF_PAGE_MS);
+    return;
+  }
+  const next = pages[pages.indexOf(page) + 1];
+  if (!next) return stopAutoScroll(); // last page: done
+  glideTo(next.offsetTop);
+  scheduleNext(dwellFor(next));
+}
+
+function glideTo(top) {
+  ourScrollUntil = Date.now() + 1500; // smooth scroll finishes well within this
+  window.scrollTo({ top, behavior: "smooth" });
+}
 
 // ===== Music toggle =====
 music.addEventListener("error", () => (musicBtn.hidden = true));
