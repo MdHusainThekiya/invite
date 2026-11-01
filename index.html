@@ -197,8 +197,8 @@
   <!-- ============ INVITATION ============ -->
   <main class="invite" id="invite">
 
-    <!-- 1. Bismillah + Quran 78:8 -->
-    <section class="page framed">
+    <!-- 1. Bismillah + Quran 78:8 + elders' blessings -->
+    <section class="page framed" data-dwell="long">
       <div class="frame" aria-hidden="true">
         <svg class="c tl"><use href="#corner"/></svg><svg class="c tr"><use href="#corner"/></svg>
         <svg class="c bl"><use href="#corner"/></svg><svg class="c br"><use href="#corner"/></svg>
@@ -207,7 +207,18 @@
         <p class="ar bismillah reveal" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
         <p class="ar ar-xl reveal" lang="ar" dir="rtl">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
         <p class="body reveal">And We created you in pairs<br>Quran 78:8</p>
-        <p class="script tagline reveal">Join us as two hearts become one.</p>
+        <svg class="divider reveal" aria-hidden="true"><use href="#divider"/></svg>
+        <div class="blessings reveal">
+          <p class="caps">With the blessings of</p>
+          <div class="elder-block">
+            <span class="elder" data-field="elders.0.name"></span>
+            <span class="elder-relation" data-field="elders.0.relation"></span>
+          </div>
+          <div class="elder-block">
+            <span class="elder" data-field="elders.1.name"></span>
+            <span class="elder-relation" data-field="elders.1.relation"></span>
+          </div>
+        </div>
       </div>
       <svg class="mosque" aria-hidden="true"><use href="#mosque"/></svg>
     </section>
@@ -218,10 +229,9 @@
         <svg class="arch-flowers l" aria-hidden="true"><use href="#corner"/></svg>
         <svg class="arch-flowers r" aria-hidden="true"><use href="#corner"/></svg>
         <div class="arch-inner">
-          <p class="ar ar-lg reveal" lang="ar" dir="rtl">فِي الدُّنْيَا وَالْآخِرَةِ</p>
-          <p class="body small reveal">“In this world and<br>the hereafter”</p>
-          <p class="caps reveal" data-only="nikah">The Nikah of</p>
-          <p class="caps reveal" data-only="walima">The Walima of</p>
+          <p class="caps name-of-allah reveal">In the name of Allah</p>
+          <p class="invite-line reveal" data-only="nikah">We have immense pleasure in inviting you to the Nikah of</p>
+          <p class="invite-line reveal" data-only="walima">We have immense pleasure in inviting you to the Walima of</p>
           <div class="names reveal">
             <span class="script name" data-field="groom"></span>
             <span class="parent" data-field="groomParents"></span>
@@ -318,12 +328,22 @@
         <svg class="c tl"><use href="#corner"/></svg><svg class="c tr"><use href="#corner"/></svg>
         <svg class="c bl"><use href="#corner"/></svg><svg class="c br"><use href="#corner"/></svg>
       </div>
-      <div class="content">
-        <p class="ar ar-lg reveal" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا<br>وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
-        <p class="body reveal">May Allah bless you, shower His blessings upon you and join you together in goodness</p>
-        <svg class="divider reveal" aria-hidden="true"><use href="#divider"/></svg>
+      <div class="content closing">
+        <!-- closing message (the focus of the page) -->
         <p class="ar ar-xl reveal" lang="ar" dir="rtl">جَزَاكُمُ اللَّهُ خَيْرًا</p>
         <p class="body reveal">Please keep the couple in your duas</p>
+        <svg class="divider reveal" aria-hidden="true"><use href="#divider"/></svg>
+        <!-- signature -->
+        <div class="compliments reveal">
+          <p class="caps">With best compliments from</p>
+          <p class="script compliments-family">The Thekiya Family</p>
+          <p class="compliments-others">Relatives &amp; Friends</p>
+        </div>
+        <!-- practical footer -->
+        <div class="contact reveal">
+          <p class="caps">For any queries</p>
+          <div class="contacts" id="contacts"></div>
+        </div>
       </div>
       <svg class="mosque" aria-hidden="true"><use href="#mosque"/></svg>
     </section>

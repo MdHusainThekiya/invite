@@ -6,16 +6,25 @@ const CONFIG = {
   brideParents: "D/o Mr & Mrs Shabana Shakil Memon",
   groomCity: "Mumbra Dist. Thane",
   brideCity: "Chiplun Dist. Ratnagiri",
+  // Shown on page 1 under "With the blessings of"
+  elders: [
+    { name: "Late Haji Mohammad Hussain Mohammad Ibrahim Thekiya", relation: "Grandfather" },
+    { name: "Late Hajiyani Hawabai Mohammad Hussain Thekiya", relation: "Grandmother" },
+  ],
+  // Contact card on the last page (Indian mobile numbers, without +91)
+  contacts: [
+    { name: "Md Bilal", phone: "9423143056" },
+  ],
   nikah: {
     dateText: "Saturday, 02 Jan 2027",
-    timeText: "7:00 pm to 10:00 pm",
+    timeText: "7:00 pm onwards",
     venue: "Baig Mohammad Hall, Mumbai",
     mapUrl: "https://share.google/dLmMFAW1HQ3yvKJXS",
     start: "2027-01-02T19:00:00+05:30", // countdown target, Mumbai time (IST is +05:30)
   },
   walima: {
     dateText: "Sunday, 03 Jan 2027",
-    timeText: "1:00 pm to 4:00 pm",
+    timeText: "1:00 pm onwards",
     venue: "Kutchi Memon Hall, Mumbai",
     mapUrl: "https://share.google/dLmMFAW1HQ3yvKJXS",
     start: "2027-01-03T13:00:00+05:30",
@@ -65,23 +74,68 @@ document.querySelectorAll(".names .name").forEach((el) => {
   });
 });
 
-// ===== Keep parent lines on one line =====
-// Shrink both lines to the same size so the longer one fits the arch
-const parentLines = [...document.querySelectorAll(".names .parent")];
-function fitParentLines() {
-  parentLines.forEach((el) => (el.style.fontSize = ""));
-  const arch = document.querySelector(".arch");
-  if (!arch || !parentLines.length) return;
-  const pad = getComputedStyle(arch);
-  const maxWidth = arch.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
-  const scale = Math.min(1, ...parentLines.map((el) => maxWidth / el.scrollWidth));
+// ===== Keep long name lines on one line =====
+// Shrink a group of lines to the same size so the longest one fits its box
+function fitTogether(lines, box) {
+  lines = [...lines];
+  lines.forEach((el) => (el.style.fontSize = ""));
+  if (!box || !lines.length) return;
+  const pad = getComputedStyle(box);
+  const maxWidth = box.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+  const scale = Math.min(1, ...lines.map((el) => maxWidth / el.scrollWidth));
   if (scale < 1) {
-    const size = parseFloat(getComputedStyle(parentLines[0]).fontSize) * scale * 0.98;
-    parentLines.forEach((el) => (el.style.fontSize = `${Math.max(size, 11)}px`));
+    const size = parseFloat(getComputedStyle(lines[0]).fontSize) * scale * 0.98;
+    lines.forEach((el) => (el.style.fontSize = `${Math.max(size, 11)}px`));
   }
 }
-document.fonts.ready.then(fitParentLines);
-window.addEventListener("resize", fitParentLines);
+function fitNameLines() {
+  fitTogether(document.querySelectorAll(".names .parent"), document.querySelector(".arch")); // parents
+  fitTogether(document.querySelectorAll(".blessings .elder"), document.querySelector(".blessings")?.closest(".content")); // grandparents
+}
+document.fonts.ready.then(fitNameLines);
+document.fonts.addEventListener("loadingdone", fitNameLines); // re-measure once late fonts arrive
+window.addEventListener("resize", fitNameLines);
+
+// ===== Contact card =====
+// Each contact gets a Call and a WhatsApp button; taps are counted in GoatCounter
+const PHONE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+const WHATSAPP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.24 3.74c1.58.68 2.2.74 2.99.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>';
+
+const contactsBox = document.getElementById("contacts");
+CONFIG.contacts.forEach(({ name, phone }) => {
+  const digits = phone.replace(/\D/g, "").slice(-10);
+  const slug = name.toLowerCase().replace(/[^a-z]+/g, "-");
+  const row = document.createElement("div");
+  row.className = "contact-row";
+
+  const who = document.createElement("p");
+  who.className = "contact-name";
+  who.textContent = name;
+
+  const actions = document.createElement("div");
+  actions.className = "contact-actions";
+  [
+    ["Call", `tel:+91${digits}`, PHONE_ICON, `call-${slug}`],
+    ["WhatsApp", `https://wa.me/91${digits}`, WHATSAPP_ICON, `whatsapp-${slug}`],
+  ].forEach(([label, href, icon, event]) => {
+    const a = document.createElement("a");
+    a.className = "btn btn-icon";
+    a.href = href;
+    if (href.startsWith("https:")) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
+    a.innerHTML = `${icon}<span>${label}</span>`;
+    a.setAttribute("aria-label", `${label} ${name}`);
+    a.addEventListener("click", () =>
+      window.goatcounter?.count?.({ path: event, title: `${label} ${name}`, event: true })
+    );
+    actions.append(a);
+  });
+
+  row.append(who, actions);
+  contactsBox.append(row);
+});
 
 // ===== Envelope =====
 // Always start from the first page; don't restore the old scroll position on refresh
@@ -147,7 +201,13 @@ scrollArrow.addEventListener("click", () => {
 
 function updateArrow() {
   const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
-  scrollArrow.classList.toggle("faded", atBottom);
+  // Step aside when a button (e.g. "View on map") scrolls under the arrow, so it stays tappable
+  const a = scrollArrow.getBoundingClientRect();
+  const coversButton = [...document.querySelectorAll(".page .btn")].some((btn) => {
+    const r = btn.getBoundingClientRect();
+    return r.bottom > a.top - 12 && r.top < a.bottom + 12 && r.right > a.left - 12 && r.left < a.right + 12;
+  });
+  scrollArrow.classList.toggle("faded", atBottom || coversButton);
 }
 window.addEventListener("scroll", updateArrow, { passive: true });
 window.addEventListener("resize", updateArrow);

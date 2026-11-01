@@ -197,6 +197,59 @@ body.locked { overflow: hidden; height: 100svh; }
 .body.small { font-size: clamp(17px, 4.6vw, 20px); }
 .script { font-family: var(--f-script); color: var(--green); }
 .tagline { font-size: clamp(34px, 9.5vw, 44px); line-height: 1.25; margin-top: 9vh; }
+
+/* Page 1: elders' blessings (same type styles as the names page) */
+.blessings { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.blessings .caps { margin-top: 0; margin-bottom: -2px; font-size: clamp(17px, 4.6vw, 21px); }
+.elder-block { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.blessings .elder {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: clamp(17px, 4.6vw, 20px);
+  color: var(--green-soft);
+  white-space: nowrap; /* script.js shrinks the font if a line is too wide */
+}
+.elder-relation { /* same look as the city line under the parent names */
+  font-family: var(--f-serif);
+  font-weight: 600;
+  font-size: clamp(14px, 3.8vw, 16px);
+  letter-spacing: .04em;
+  color: var(--green-soft);
+  opacity: .75;
+}
+.name-of-allah { margin-top: 0; margin-bottom: -2px; font-size: clamp(15px, 4.2vw, 19px); letter-spacing: .08em; }
+.invite-line { /* names page, above the couple: italic serif so the script names stay the focus */
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(19px, 5.2vw, 22px);
+  line-height: 1.35;
+  color: var(--green);
+  max-width: 17em;
+  text-wrap: balance;
+  margin-bottom: 4px;
+}
+
+/* Last page: duas (focus) -> divider -> signature -> contact footer */
+.closing .divider { margin: 6px 0; }
+.closing .caps { margin-top: 0; font-size: clamp(14px, 3.8vw, 16px); letter-spacing: .08em; } /* both small labels match */
+
+/* Signature: "With best compliments from" (smaller than the Arabic so it supports, not competes) */
+.compliments { display: flex; flex-direction: column; align-items: center; }
+.compliments-family { font-size: clamp(28px, 7.6vw, 34px); line-height: 1.2; margin-top: 2px; }
+.compliments-others { font-style: italic; font-size: clamp(16px, 4.4vw, 19px); color: var(--green-soft); }
+
+/* Contact: a quiet footer under a thin rule */
+.contact {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  width: min(100%, 300px); margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);
+}
+.contacts { display: flex; flex-direction: column; gap: 14px; }
+.contact-row { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.contact-name { font-size: clamp(18px, 5vw, 21px); font-weight: 600; color: var(--green); }
+.contact-actions { display: flex; gap: 10px; margin-top: 6px; }
+.btn-icon { display: inline-flex; align-items: center; gap: 6px; margin-top: 0; padding: 8px 16px; }
+.btn-icon svg { width: 16px; height: 16px; }
 .caps { font-family: var(--f-caps); font-size: clamp(20px, 5.6vw, 26px); letter-spacing: .04em; margin-top: 22px; }
 .names { display: flex; flex-direction: column; align-items: center; }
 .names .name { font-size: clamp(44px, 12.5vw, 60px); line-height: 1.15; }
@@ -243,9 +296,14 @@ body.locked { overflow: hidden; height: 100svh; }
   padding: 18% 26px 40px;
 }
 .arch-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.arch-flowers { position: absolute; width: 150px; height: 150px; z-index: 1; opacity: .95; }
-.arch-flowers.l { top: 22%; left: -28px; transform: rotate(-30deg); }
-.arch-flowers.r { top: 22%; right: -28px; transform: scaleX(-1) rotate(-30deg); }
+.arch-flowers { position: absolute; width: 130px; height: 130px; z-index: 1; opacity: .95; }
+.arch-flowers.l { top: 9%; left: -18px; transform: rotate(-30deg); }
+.arch-flowers.r { top: 9%; right: -18px; transform: scaleX(-1) rotate(-30deg); }
+@media (max-height: 720px) {
+  /* short phones: the arch is shorter, keep the flowers above the first line */
+  .arch-flowers { width: 84px; height: 84px; }
+  .arch-flowers.l, .arch-flowers.r { top: 1%; }
+}
 
 /* details page */
 .details { gap: 22px; }
@@ -301,7 +359,7 @@ body.locked { overflow: hidden; height: 100svh; }
 
 /* scroll-down arrow */
 .scroll-arrow {
-  position: fixed; z-index: 40; left: 50%; bottom: 22px;
+  position: fixed; z-index: 40; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); /* clear of the iPhone home bar */
   width: 46px; height: 46px; margin-left: -23px; border-radius: 50%;
   border: 1.5px solid var(--sage);
   background: rgba(246, 242, 232, .85);
@@ -324,7 +382,7 @@ body.locked { overflow: hidden; height: 100svh; }
 
 /* music button */
 .music-btn {
-  position: fixed; z-index: 40; right: 18px; bottom: 22px;
+  position: fixed; z-index: 40; right: calc(18px + env(safe-area-inset-right)); bottom: calc(22px + env(safe-area-inset-bottom));
   width: 50px; height: 50px; border-radius: 50%; border: 0;
   background: #6d7a4f; color: #f6f2e8; display: grid; place-items: center;
   box-shadow: 0 4px 14px rgba(40, 50, 25, .35); cursor: pointer;
