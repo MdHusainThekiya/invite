@@ -92,9 +92,40 @@ function fitNameLines() {
   fitTogether(document.querySelectorAll(".names .parent"), document.querySelector(".arch")); // parents
   fitTogether(document.querySelectorAll(".blessings .elder"), document.querySelector(".blessings")?.closest(".content")); // grandparents
 }
-document.fonts.ready.then(fitNameLines);
-document.fonts.addEventListener("loadingdone", fitNameLines); // re-measure once late fonts arrive
-window.addEventListener("resize", fitNameLines);
+
+// ===== Fit each page to one screen =====
+// If a page's content is taller than the space it has, shrink it with CSS zoom
+// (which keeps the layout centred). Below MIN_ZOOM the text would get too small,
+// so that page is allowed to grow and scroll instead.
+const MIN_ZOOM = 0.72;
+function fitPages() {
+  document.querySelectorAll(".page").forEach((page) => {
+    const box = page.querySelector(".arch") || page;
+    const target = page.querySelector(".arch-inner") || page.querySelector(".content");
+    if (!target) return;
+    target.style.zoom = "";
+    page.classList.remove("too-tall");
+    const cs = getComputedStyle(box);
+    const room = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const need = target.getBoundingClientRect().height;
+    if (need <= room) return;
+    const zoom = room / need;
+    if (zoom >= MIN_ZOOM) target.style.zoom = zoom.toFixed(3);
+    else {
+      target.style.zoom = MIN_ZOOM;
+      page.classList.add("too-tall");
+    }
+  });
+}
+
+function fitAll() {
+  document.querySelectorAll(".page .content, .page .arch-inner").forEach((el) => (el.style.zoom = ""));
+  fitNameLines(); // one-line names first, at full size
+  fitPages();
+}
+document.fonts.ready.then(fitAll);
+document.fonts.addEventListener("loadingdone", fitAll); // re-measure once late fonts arrive
+window.addEventListener("resize", fitAll);
 
 // ===== Contact card =====
 // Each contact gets a Call and a WhatsApp button; taps are counted in GoatCounter

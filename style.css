@@ -85,17 +85,6 @@ body.locked { overflow: hidden; height: 100svh; }
   transition: filter .9s ease, transform .9s ease;
   animation: breathe 2.8s ease-in-out infinite;
 }
-.seal-wax { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .9s ease; }
-.seal-text {
-  position: relative;
-  font-family: var(--f-ar-callig);
-  font-size: clamp(15px, 4.4vw, 20px);
-  line-height: 1.5;
-  text-align: center;
-  color: #7a5520;
-  text-shadow: 0 1px 0 rgba(255, 236, 190, .7), 0 -1px 0 rgba(90, 55, 10, .35);
-  transition: color .9s ease, text-shadow .9s ease;
-}
 .tap-hint {
   font-family: var(--f-serif);
   font-size: clamp(20px, 5.5vw, 26px);
@@ -110,13 +99,7 @@ body.locked { overflow: hidden; height: 100svh; }
   50% { transform: scale(1.04); }
 }
 
-/* step 1: seal melts into an embossed paper seal */
-.envelope.opening .seal { animation: none; filter: drop-shadow(0 0 0 transparent); }
-.envelope.opening .seal-wax { opacity: .12; }
-.envelope.opening .seal-text {
-  color: var(--paper);
-  text-shadow: 1px 1px 1px rgba(255, 255, 255, .8), -1px -1px 1px rgba(90, 75, 50, .35);
-}
+/* step 1: hide the hint as the seal starts to glow */
 .envelope.opening .tap-hint,
 .envelope.opening .hint-divider { opacity: 0; transition: opacity .4s ease; }
 
@@ -192,11 +175,9 @@ body.locked { overflow: hidden; height: 100svh; }
 .ar { font-family: var(--f-ar); color: var(--green); line-height: 1.6; }
 .bismillah { font-family: var(--f-ar-callig); font-size: clamp(22px, 6vw, 28px); margin-bottom: 18px; }
 .ar-xl { font-family: var(--f-ar-callig); font-size: clamp(42px, 12vw, 58px); line-height: 1.4; }
-.ar-lg { font-family: var(--f-ar-callig); font-size: clamp(28px, 8vw, 38px); line-height: 1.5; }
 .body { font-size: clamp(20px, 5.4vw, 24px); font-weight: 500; color: var(--green-soft); line-height: 1.35; max-width: 22em; }
 .body.small { font-size: clamp(17px, 4.6vw, 20px); }
 .script { font-family: var(--f-script); color: var(--green); }
-.tagline { font-size: clamp(34px, 9.5vw, 44px); line-height: 1.25; margin-top: 9vh; }
 
 /* Page 1: elders' blessings (same type styles as the names page) */
 .blessings { display: flex; flex-direction: column; align-items: center; gap: 14px; }
@@ -397,4 +378,92 @@ body.locked { overflow: hidden; height: 100svh; }
   .seal, .scroll-arrow { animation: none; }
   .reveal { transition: none; opacity: 1; transform: none; }
   .flap-wrap { transition-duration: .4s; }
+}
+
+/* ===== Realistic artwork: photo envelope + seal, watercolour flowers and mosque, paper =====
+   Overrides the drawn-artwork styles above. */
+
+/* ---------- Envelope: embossed paper photo, shaded per flap so the folds read ---------- */
+.flap {
+  background: url("assets/envelope.jpg") center / cover no-repeat, #f3eee2;
+}
+/* light comes from the top: top flap brightest, bottom flap in soft shade */
+.flap-wrap.top .flap    { background-image: linear-gradient(rgba(255, 255, 255, .10), rgba(255, 255, 255, 0)), url("assets/envelope.jpg"); }
+.flap-wrap.left .flap,
+.flap-wrap.right .flap  { background-image: linear-gradient(rgba(90, 70, 40, .04), rgba(90, 70, 40, .04)), url("assets/envelope.jpg"); }
+.flap-wrap.bottom .flap { background-image: linear-gradient(rgba(90, 70, 40, .08), rgba(90, 70, 40, .02)), url("assets/envelope.jpg"); }
+.flap-wrap.top .flap, .flap-wrap.left .flap, .flap-wrap.right .flap, .flap-wrap.bottom .flap {
+  background-size: cover; background-position: center;
+}
+/* crisper fold edges */
+.flap-wrap { filter: drop-shadow(0 0 1px rgba(80, 62, 35, .35)) drop-shadow(0 3px 8px rgba(80, 62, 35, .16)); }
+
+/* ---------- Wax seal photo ---------- */
+.seal { width: clamp(128px, 36vw, 168px); filter: drop-shadow(0 8px 10px rgba(70, 45, 10, .28)); }
+.seal-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.tap-hint { color: #6b604b; }
+
+/* Opening: the seal warms up and glows, then lifts away as the flaps slide open */
+.envelope.opening .seal {
+  animation: none;
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 14px rgba(255, 205, 120, .95)) drop-shadow(0 0 34px rgba(255, 190, 90, .55));
+  transition: transform .8s ease, filter .8s ease;
+}
+.envelope.open .seal { transform: scale(1.25); }
+.envelope.open .seal-area { transition: opacity .55s ease; }
+
+/* ---------- Pages: real paper ---------- */
+.invite { background: #f3eee3; }
+.page { background: url("assets/paper.jpg") center / cover, #f3eee3; }
+.arch-page {
+  background:
+    repeating-linear-gradient(45deg, rgba(138, 154, 114, .05) 0 2px, transparent 2px 22px),
+    repeating-linear-gradient(-45deg, rgba(138, 154, 114, .05) 0 2px, transparent 2px 22px),
+    url("assets/paper.jpg") center / cover, #f3eee3;
+}
+.arch { background: linear-gradient(rgba(250, 247, 239, .78), rgba(240, 233, 216, .78)), url("assets/paper.jpg") center / cover; }
+
+/* ---------- Watercolour corners (one image, mirrored for each corner) ---------- */
+.frame .c { width: min(50vw, 230px); height: auto; }
+.frame::before, .frame::after { display: none; } /* drawn side vines don't suit the painted flowers */
+
+/* ---------- Arch side sprays ---------- */
+.arch-flowers { width: 120px; height: auto; opacity: 1; }
+.arch-flowers.l { top: 7%; left: -26px; transform: rotate(-8deg); }
+.arch-flowers.r { top: 7%; right: -26px; transform: scaleX(-1) rotate(-8deg); }
+@media (max-height: 720px) {
+  .arch-flowers { width: 92px; height: auto; }
+  .arch-flowers.l, .arch-flowers.r { top: 2%; }
+}
+
+/* ---------- Watercolour mosque ---------- */
+:root { --mosque-w: min(58vw, 250px); }
+.mosque { width: var(--mosque-w); height: calc(var(--mosque-w) * .8615); opacity: .92; } /* image is 758x653 */
+
+/* ---------- Every page is exactly one screen tall ----------
+   The page reserves room for the mosque at the bottom; script.js scales the content
+   down a little (fitPages) if it still doesn't fit, e.g. on an iPhone SE. */
+.page {
+  height: 100svh;
+  min-height: 0;
+  padding: clamp(64px, 13svh, 130px) 24px calc(var(--mosque-w) * .8615 + 10px);
+}
+.page.too-tall { height: auto; min-height: 100svh; } /* last resort: let it scroll rather than shrink text further */
+.content { padding-bottom: 0; flex-shrink: 0; }
+.countdown-page .content, .closing { flex: 1; justify-content: center; }
+.arch-page { padding: 4svh 18px calc(80px + env(safe-area-inset-bottom)); justify-content: center; } /* arch ends above the down arrow */
+.arch { min-height: 0; height: 100%; max-height: 760px; padding: 16% 22px 28px; }
+
+/* Short screens (iPhone SE, small Androids, phones with browser bars showing) */
+@media (max-height: 700px) {
+  :root { --mosque-w: min(46vw, 190px); }
+  .frame .c { width: min(40vw, 170px); }
+  .details { gap: 14px; }
+  .details .ar-xl { font-size: clamp(34px, 10vw, 44px); }
+  .event-title { font-size: clamp(34px, 9.5vw, 44px); }
+  .icon { width: 34px; height: 34px; }
+  .detail { gap: 6px; }
+  .detail p { font-size: clamp(18px, 5vw, 22px); }
+  .divider { margin: 10px 0; }
 }
