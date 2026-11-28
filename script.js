@@ -1,7 +1,7 @@
 // ===== Edit your invitation details here =====
 const CONFIG = {
   groom: "Husain",
-  bride: "Alisha",
+  bride: "Dr. Alisha",
   groomParents: "S/o Mr & Mrs Khairunnisa Abdul Habib Thekiya",
   brideParents: "D/o Mr & Mrs Shabana Shakil Memon",
   groomCity: "Mumbra Dist. Thane",
@@ -46,7 +46,6 @@ document.querySelectorAll("[data-field]").forEach((el) => {
 document.querySelectorAll("[data-field-href]").forEach((el) => {
   el.href = getField(el.dataset.fieldHref);
 });
-document.title = `${CONFIG.groom.split(" ")[0]} & ${CONFIG.bride.split(" ")[0]} · ${isWalimaOnly ? "Walima" : "Nikah"}`;
 
 // Great Vibes' capital A looks like a lowercase "a": draw it in Alex Brush instead
 document.querySelectorAll(".names .name").forEach((el) => {
