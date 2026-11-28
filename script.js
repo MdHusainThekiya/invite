@@ -18,33 +18,23 @@ const CONFIG = {
   nikah: {
     dateText: "Saturday, 02 Jan 2027",
     timeText: "7:00 pm onwards",
-    venue: "Baig Mohammad Hall, Mumbai",
-    mapUrl: "https://share.google/dLmMFAW1HQ3yvKJXS",
+    venue: "Beg Mohammad Hall, Mumbai",
+    mapUrl: "https://maps.app.goo.gl/q1nJCDdmsGoCVp7Y9",
     start: "2027-01-02T19:00:00+05:30", // countdown target, Mumbai time (IST is +05:30)
   },
   walima: {
     dateText: "Sunday, 03 Jan 2027",
     timeText: "1:00 pm onwards",
     venue: "Kutchi Memon Hall, Mumbai",
-    mapUrl: "https://share.google/dLmMFAW1HQ3yvKJXS",
+    mapUrl: "https://maps.app.goo.gl/KcdU8iexD1jk7q219",
     start: "2027-01-03T13:00:00+05:30",
   },
 };
 
-// ===== Which invite: full (Nikah + Walima) or Walima-only =====
-// Walima-only with ?walima (the /walima link forwards here, see walima/index.html)
-const isWalimaOnly = new URLSearchParams(location.search).has("walima");
-
-// Show the clean /walima address instead of index.html?walima (refreshing it still works)
-if (isWalimaOnly && location.protocol !== "file:") {
-  history.replaceState(null, "", new URL("walima", location.href).pathname + location.hash);
-}
-const mode = isWalimaOnly ? "walima" : "nikah";
-
-// Drop whatever belongs to the other mode
-document.querySelectorAll("[data-only]").forEach((el) => {
-  if (el.dataset.only !== mode) el.remove();
-});
+// ===== Which invite: set by <html data-mode="..."> on each page =====
+// index.html is the full invite (Nikah + Walima); walima/index.html is the Walima-only invite
+const mode = document.documentElement.dataset.mode === "walima" ? "walima" : "nikah";
+const isWalimaOnly = mode === "walima";
 
 // Fill text fields ("nikah.venue" style keys read nested values)
 const getField = (path) => path.split(".").reduce((obj, key) => obj?.[key], CONFIG);

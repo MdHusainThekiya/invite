@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate" data-mode="walima">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Walima Invitation</title>
   <meta name="description" content="You are invited to our Walima" />
+  <meta name="theme-color" content="#efe9db" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
 
-  <!-- Link preview for the /walima link. URLs must be absolute: update them if the site address changes -->
+  <!-- Link preview for the /walima link (WhatsApp, Facebook, etc.). URLs must be absolute: update them if the site address changes -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mdhusainthekiya.github.io/invite/walima/" />
   <meta property="og:title" content="Dawat-e-Walima - Thekiya family" />
@@ -17,11 +20,200 @@
   <meta property="og:image:width" content="1080" />
   <meta property="og:image:height" content="1580" />
   <meta name="twitter:card" content="summary_large_image" />
-  <!-- GitHub Pages can't rewrite URLs, so /walima forwards to the main page in Walima-only mode -->
-  <meta http-equiv="refresh" content="0; url=../index.html?walima" />
-  <script>location.replace("../index.html?walima");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <!-- Only the capital A from Alex Brush (Great Vibes' A looks lowercase); text=A keeps the download tiny -->
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&text=A&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="preload" as="image" href="../assets/envelope.jpg" />
+  <link rel="preload" as="image" href="../assets/seal.webp" />
+
+  <!-- Visit counter (goatcounter.com, no cookies): this page is counted as "/walima" -->
+  <script>window.goatcounter = { path: () => "/walima" };</script>
+  <script data-goatcounter="https://invite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body style="background:#efe9db">
-  <a href="../index.html?walima">Open the Walima invitation</a>
+<body class="locked">
+
+  <!-- Reusable SVG pieces -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Ornamental divider -->
+      <symbol id="divider" viewBox="0 0 300 40">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M10 20 H118"/><path d="M182 20 H290"/>
+          <path d="M150 4 C138 12 138 28 150 36 C162 28 162 12 150 4Z"/>
+          <path d="M118 20 C128 10 138 12 142 20 C138 28 128 30 118 20Z"/>
+          <path d="M182 20 C172 10 162 12 158 20 C162 28 172 30 182 20Z"/>
+        </g>
+        <circle cx="150" cy="20" r="3" fill="currentColor"/>
+      </symbol>
+
+      <!-- Detail icons -->
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2.5" fill="currentColor"/><rect x="5" y="10" width="14" height="9" rx="1" fill="#efe9db"/><rect x="7" y="2.5" width="2" height="5" rx="1" fill="currentColor"/><rect x="15" y="2.5" width="2" height="5" rx="1" fill="currentColor"/><g fill="currentColor"><rect x="6.5" y="11.5" width="3" height="2.5"/><rect x="10.5" y="11.5" width="3" height="2.5"/><rect x="14.5" y="11.5" width="3" height="2.5"/><rect x="6.5" y="15" width="3" height="2.5"/><rect x="10.5" y="15" width="3" height="2.5"/><rect x="14.5" y="15" width="3" height="2.5"/></g>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2.5"/></g>
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 1.8a7.6 7.6 0 0 0-7.6 7.6c0 5.7 7.6 12.8 7.6 12.8s7.6-7.1 7.6-12.8A7.6 7.6 0 0 0 12 1.8Zm0 10.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ ENVELOPE (tap to open) ============ -->
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Tap to open the invitation">
+    <div class="flap-wrap left"><div class="flap"></div></div>
+    <div class="flap-wrap right"><div class="flap"></div></div>
+    <div class="flap-wrap bottom"><div class="flap"></div></div>
+    <div class="flap-wrap top"><div class="flap"></div></div>
+
+    <div class="seal-area">
+      <div class="seal" id="seal">
+        <img class="seal-img" src="../assets/seal.webp" alt="" width="480" height="477" />
+      </div>
+      <p class="tap-hint">Tap to open</p>
+      <svg class="hint-divider"><use href="#divider"/></svg>
+    </div>
+  </div>
+
+  <!-- ============ INVITATION ============ -->
+  <main class="invite" id="invite">
+
+    <!-- 1. Bismillah + Quran 78:8 + elders' blessings -->
+    <section class="page framed" data-dwell="long">
+      <div class="frame" aria-hidden="true">
+        <img class="c tl" src="../assets/corner.webp" alt="" /><img class="c tr" src="../assets/corner.webp" alt="" />
+        <img class="c bl" src="../assets/corner.webp" alt="" /><img class="c br" src="../assets/corner.webp" alt="" />
+      </div>
+      <div class="content">
+        <p class="ar bismillah reveal" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="ar ar-xl reveal" lang="ar" dir="rtl">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
+        <p class="body reveal">And We created you in pairs<br>Quran 78:8</p>
+        <svg class="divider reveal" aria-hidden="true"><use href="#divider"/></svg>
+        <div class="blessings reveal">
+          <p class="caps">With the blessings of</p>
+          <div class="elder-block">
+            <span class="elder" data-field="elders.0.name"></span>
+            <span class="elder-relation" data-field="elders.0.relation"></span>
+          </div>
+          <div class="elder-block">
+            <span class="elder" data-field="elders.1.name"></span>
+            <span class="elder-relation" data-field="elders.1.relation"></span>
+          </div>
+        </div>
+      </div>
+      <img class="mosque" src="../assets/mosque.webp" alt="" aria-hidden="true" loading="lazy" />
+    </section>
+
+    <!-- 2. The Walima of -->
+    <section class="page arch-page">
+      <div class="arch reveal">
+        <img class="arch-flowers l" src="../assets/spray.webp" alt="" aria-hidden="true" />
+        <img class="arch-flowers r" src="../assets/spray.webp" alt="" aria-hidden="true" />
+        <div class="arch-inner">
+          <p class="caps name-of-allah reveal">In the name of Allah</p>
+          <p class="invite-line reveal">We have immense pleasure in inviting you to the Walima of</p>
+          <div class="names reveal">
+            <span class="script name" data-field="groom"></span>
+            <span class="parent" data-field="groomParents"></span>
+            <span class="city" data-field="groomCity"></span>
+            <span class="script amp">&amp;</span>
+            <span class="script name" data-field="bride"></span>
+            <span class="parent" data-field="brideParents"></span>
+            <span class="city" data-field="brideCity"></span>
+          </div>
+          <p class="save-date reveal" data-field="walima.dateText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Walima: date, time, venue -->
+    <section class="page framed" data-dwell="long">
+      <div class="frame" aria-hidden="true">
+        <img class="c tl" src="../assets/corner.webp" alt="" /><img class="c tr" src="../assets/corner.webp" alt="" />
+        <img class="c bl" src="../assets/corner.webp" alt="" /><img class="c br" src="../assets/corner.webp" alt="" />
+      </div>
+      <div class="content details">
+        <p class="ar ar-xl reveal" lang="ar" dir="rtl">إِنْ شَاءَ اللَّهُ</p>
+        <h2 class="script event-title reveal">Dawat-E-Walima</h2>
+        <p class="body small reveal">Your presence will make our joy complete</p>
+
+        <div class="detail reveal">
+          <svg class="icon"><use href="#i-calendar"/></svg>
+          <p data-field="walima.dateText"></p>
+        </div>
+        <div class="detail reveal">
+          <svg class="icon"><use href="#i-clock"/></svg>
+          <p data-field="walima.timeText"></p>
+        </div>
+        <div class="detail reveal">
+          <svg class="icon"><use href="#i-pin"/></svg>
+          <p data-field="walima.venue"></p>
+          <a class="btn" data-field-href="walima.mapUrl" data-goatcounter-click="map-walima" data-goatcounter-title="Walima map tapped" target="_blank" rel="noopener">View on map</a>
+        </div>
+      </div>
+      <img class="mosque" src="../assets/mosque.webp" alt="" aria-hidden="true" loading="lazy" />
+    </section>
+
+    <!-- 4. Countdown to the Walima -->
+    <section class="page framed countdown-page">
+      <div class="frame" aria-hidden="true">
+        <img class="c tl" src="../assets/corner.webp" alt="" /><img class="c tr" src="../assets/corner.webp" alt="" />
+        <img class="c bl" src="../assets/corner.webp" alt="" /><img class="c br" src="../assets/corner.webp" alt="" />
+      </div>
+      <div class="content">
+        <h2 class="script event-title reveal">The Celebration Begins</h2>
+        <svg class="divider reveal" aria-hidden="true"><use href="#divider"/></svg>
+        <div class="countdown reveal" aria-label="Countdown to the celebration">
+          <div><b id="cd-d">0</b><span>Days</span></div>
+          <div><b id="cd-h">00</b><span>Hours</span></div>
+          <div><b id="cd-m">00</b><span>Minutes</span></div>
+          <div><b id="cd-s">00</b><span>Seconds</span></div>
+        </div>
+      </div>
+      <img class="mosque" src="../assets/mosque.webp" alt="" aria-hidden="true" loading="lazy" />
+    </section>
+
+    <!-- 5. Duas -->
+    <section class="page framed">
+      <div class="frame" aria-hidden="true">
+        <img class="c tl" src="../assets/corner.webp" alt="" /><img class="c tr" src="../assets/corner.webp" alt="" />
+        <img class="c bl" src="../assets/corner.webp" alt="" /><img class="c br" src="../assets/corner.webp" alt="" />
+      </div>
+      <div class="content closing">
+        <!-- closing message (the focus of the page) -->
+        <p class="ar ar-xl reveal" lang="ar" dir="rtl">جَزَاكُمُ اللَّهُ خَيْرًا</p>
+        <p class="body reveal">Please keep the couple in your duas</p>
+        <svg class="divider reveal" aria-hidden="true"><use href="#divider"/></svg>
+        <!-- signature -->
+        <div class="compliments reveal">
+          <p class="caps">With best compliments from</p>
+          <p class="script compliments-family">The Thekiya Family</p>
+          <p class="compliments-others">Relatives &amp; Friends</p>
+        </div>
+        <!-- practical footer -->
+        <div class="contact reveal">
+          <p class="caps">For any queries</p>
+          <div class="contacts" id="contacts"></div>
+        </div>
+      </div>
+      <img class="mosque" src="../assets/mosque.webp" alt="" aria-hidden="true" loading="lazy" />
+    </section>
+  </main>
+
+  <button class="scroll-arrow" id="scrollArrow" aria-label="Scroll down" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+
+  <!-- Background music: put a file at assets/music.mp3 (button hides itself if missing) -->
+  <audio id="music" src="../assets/music.mp3" loop preload="auto"></audio>
+  <button class="music-btn" id="musicBtn" aria-label="Pause music" hidden>
+    <svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+
+  <script src="../script.js"></script>
 </body>
 </html>

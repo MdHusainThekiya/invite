@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" translate="no" class="notranslate">
+<html lang="en" translate="no" class="notranslate" data-mode="nikah">
 <head>
   <meta charset="utf-8" />
   <meta name="google" content="notranslate" />
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mdhusainthekiya.github.io/invite/" />
   <meta property="og:title" content="The Wedding Invitation - Thekiya family" />
-  <meta property="og:description" content="Saturday, 02 Jan 2027 · Baig Mohammad Hall, Mumbai. Tap to open your invitation." />
+  <meta property="og:description" content="Saturday, 02 Jan 2027 · Beg Mohammad Hall, Mumbai. Tap to open your invitation." />
   <meta property="og:image" content="https://mdhusainthekiya.github.io/invite/assets/preview-vertical.jpg" />
   <meta property="og:image:width" content="1080" />
   <meta property="og:image:height" content="1580" />
@@ -29,13 +29,8 @@
   <link rel="preload" as="image" href="assets/envelope.jpg" />
   <link rel="preload" as="image" href="assets/seal.webp" />
 
-  <!-- Visit counter (goatcounter.com, no cookies). Every visit is logged as "/" or "/walima",
-       whatever the address bar shows; the /walima forwarding page itself isn't counted -->
-  <script>
-    // Decide now: script.js later rewrites index.html?walima to /walima, dropping the ?walima
-    const gcPath = new URLSearchParams(location.search).has("walima") ? "/walima" : "/";
-    window.goatcounter = { path: () => gcPath };
-  </script>
+  <!-- Visit counter (goatcounter.com, no cookies): this page is counted as "/" -->
+  <script>window.goatcounter = { path: () => "/" };</script>
   <script data-goatcounter="https://invite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="locked">
@@ -43,8 +38,6 @@
   <!-- Reusable SVG pieces -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      
-      
       <!-- Ornamental divider -->
       <symbol id="divider" viewBox="0 0 300 40">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -121,8 +114,7 @@
         <img class="arch-flowers r" src="assets/spray.webp" alt="" aria-hidden="true" />
         <div class="arch-inner">
           <p class="caps name-of-allah reveal">In the name of Allah</p>
-          <p class="invite-line reveal" data-only="nikah">We have immense pleasure in inviting you to the Nikah of</p>
-          <p class="invite-line reveal" data-only="walima">We have immense pleasure in inviting you to the Walima of</p>
+          <p class="invite-line reveal">We have immense pleasure in inviting you to the Nikah of</p>
           <div class="names reveal">
             <span class="script name" data-field="groom"></span>
             <span class="parent" data-field="groomParents"></span>
@@ -132,14 +124,13 @@
             <span class="parent" data-field="brideParents"></span>
             <span class="city" data-field="brideCity"></span>
           </div>
-          <p class="save-date reveal" data-only="nikah" data-field="nikah.dateText"></p>
-          <p class="save-date reveal" data-only="walima" data-field="walima.dateText"></p>
+          <p class="save-date reveal" data-field="nikah.dateText"></p>
         </div>
       </div>
     </section>
 
     <!-- 3. Nikah: date, time, venue (not shown on /walima) -->
-    <section class="page framed" data-only="nikah" data-dwell="long">
+    <section class="page framed" data-dwell="long">
       <div class="frame" aria-hidden="true">
         <img class="c tl" src="assets/corner.webp" alt="" /><img class="c tr" src="assets/corner.webp" alt="" />
         <img class="c bl" src="assets/corner.webp" alt="" /><img class="c br" src="assets/corner.webp" alt="" />
@@ -172,8 +163,7 @@
         <img class="c bl" src="assets/corner.webp" alt="" /><img class="c br" src="assets/corner.webp" alt="" />
       </div>
       <div class="content details">
-        <svg class="divider reveal" aria-hidden="true" data-only="nikah"><use href="#divider"/></svg>
-        <p class="ar ar-xl reveal" lang="ar" dir="rtl" data-only="walima">إِنْ شَاءَ اللَّهُ</p>
+        <svg class="divider reveal" aria-hidden="true"><use href="#divider"/></svg>
         <h2 class="script event-title reveal">Dawat-E-Walima</h2>
         <p class="body small reveal">Your presence will make our joy complete</p>
 
@@ -194,7 +184,7 @@
       <img class="mosque" src="assets/mosque.webp" alt="" aria-hidden="true" loading="lazy" />
     </section>
 
-    <!-- 5. Countdown (to the Nikah, or to the Walima on /walima) -->
+    <!-- 5. Countdown to the Nikah -->
     <section class="page framed countdown-page">
       <div class="frame" aria-hidden="true">
         <img class="c tl" src="assets/corner.webp" alt="" /><img class="c tr" src="assets/corner.webp" alt="" />
