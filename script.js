@@ -314,6 +314,17 @@ function glideTo(top) {
   window.scrollTo({ top, behavior: "smooth" });
 }
 
+// ===== Music download =====
+// The <audio> starts with preload="none" so the 600 KB song doesn't compete with the envelope
+// photo for bandwidth. Once the page's images have loaded, fetch it in the background so it's
+// ready for the tap. (If the guest already tapped, play() has started the download itself.)
+window.addEventListener("load", () => {
+  if (music.paused && music.readyState === 0) {
+    music.preload = "auto";
+    music.load();
+  }
+});
+
 // ===== Music toggle =====
 music.addEventListener("error", () => (musicBtn.hidden = true));
 musicBtn.addEventListener("click", () => {

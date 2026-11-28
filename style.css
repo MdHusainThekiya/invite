@@ -383,23 +383,36 @@ body.locked { overflow: hidden; height: 100svh; }
 /* ===== Realistic artwork: photo envelope + seal, watercolour flowers and mosque, paper =====
    Overrides the drawn-artwork styles above. */
 
-/* ---------- Envelope: embossed paper photo, shaded per flap so the folds read ---------- */
+/* ---------- Envelope: embossed paper photo, shaded per flap so the folds read ----------
+   --env-ph / --seal-ph are tiny blurred copies built into this file, so the envelope looks right
+   instantly; the full-quality images draw over them as soon as they arrive. */
+:root {
+  --env-ph: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAA5ACADASIAAhEBAxEB/8QAGQABAQEBAQEAAAAAAAAAAAAAAwEABAIH/8QAHhAAAgIDAQEBAQAAAAAAAAAAAAECAxESITJBMXH/xAAXAQEBAQEAAAAAAAAAAAAAAAAAAQID/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8A+hzbUngmxrOyZDk0zkwbpvRpP4IwbexYV0WenjhPhp9k8fpgIwLfLGYNrzFkHRY3s8EySz0yZKM2BY8xbGbBteYsgaxrdnndAz9v+kCmcg7OxZDAf//Z");
+  --seal-ph: url("data:image/webp;base64,UklGRogFAABXRUJQVlA4WAoAAAAQAAAAJwAAKAAAQUxQSFUCAAABoLVtmyFJXtD7ReTYtm3b5pFtrXVk27Zt27Ztq81B1WbE9x5UVkZVREwAAiUSJFqDYooFMHTloTvmdgKsKZwFmu158cf//nL8/fbxgDWFsUCjQz7945ufy/+qOlheV3VNP8DYMLEwmz+oKq9UJsb79e+LxwMwAQIsfae0oo6kqpJKukz5T4+sNbCpBA2vqy2vUSpTu9K/fnx9BmwKMQ1f5L+OuarqNZck9fvvMhtg81ncyiyTlYnqlVRlpsZNg02ymM+YmhSqdPy6oZEEg9fUsfCOqxHlGIzwyuBY88X6FGxOhOMZh6VV/tMUAsDgdbriuAEwgEHvDLUY9FwMC0Q4jjHzakFinocIIg2+o0/yGRegmuP5U0ORCMvoWWD1TPRcjsjiXo2DVBPyx/oQLOwP9EHByoqWQNN/i0flaCD6JUhVg7zOgMXz6gJyNUA5GhGOZNGU5S0h6FiiPiww5j2wMDiKLp3zIeo4CRYiTV6gS6PqNSDmzTAABEP+o0/FQMev2okAgMFm9f4ANSHYs2w8DHLFyMPU0jqqhh3wPl4Ng2SDwRWqf5SQmuw9VclsTdbxJBjkNziSzv1Xv5+keufimKQ/8M9BzzutkRQijR9mzMyvP5Uqk2v/qciq58ttIEgr6P4BY7Ly6/dK6suqfvnypz+qvSef6AZBesGgl0lHZvfX/1tRUvY/SZac1RaCUEGHK2pIVeatf/e0kYAgXIBJl/3omVj33ulTmgMiKKQA6LnivEfffO32Iya1AGAMCm0EQMMWTQHAGEExxQgAMUZQfBERFBIAVlA4IAwDAAAwDgCdASooACkAPp1ElkilpCGhLjv7MLATiWoAp0e0iR/8dwDbZ3Ytz6vsceRnWIGVJQI4FcBKu8Y3+g9TzOk9Q+wL+s/WF9CL9Ty+bXJPUsWa3X34AStHYU3X8ZKG/tVqqjbIZ/6SeUOcwgS+mgqy/uD33WzSvBtAAAD+78GS23eVZ4MsXS3n63o8EbfRqJ/i/nbfe1IDSYX/r9oQGlL5JPJc9vNXXD7miaG0UaCA5UfYMDTLuH3bxHilfJBh/K2fMW0RXKXIPyL6o1hk3CpdUy9U5geOxAavFze/PZTnE9p1gI6/Uyin7pEyE8JZYl7KE6Boz7yR8g6zcQVFyQA/M/ouvRr3ztRpmeU7Kl3lxopqVrXL9wFUqapOru9An8GE4O17INdO60ifm57vpzZYdhl56BUtyNdO1wRKczIn4c+pXQZkQ9im4jfp5/jnytJKXEO4OlinVKHkW3hBYXOz6lWGlp5/gO1Px7erocD6/9dDaD+6p1QvXA/JDh+W8SVH0bhuKRsnTyzEx6kefZnOQpZrNA+uN2bJVVLt0pDvF58awcl2rVC5C6eBpym8QWsvo3jEN9et6yanwirQOBCPEk1POAsPsFlPZ68DUIlXT+7QpDKUIF2IkQUa5i7F4Fv8T+GELgUUKm4+DSYPrE5aCwum8kPlePKVc0T+t6/UjpQZf71235w9Pzc3p/Lw/qFS0lTmMCgJt9xOYy6sHRX8HqD56yHHzgj9xvWXv34igrX64AMGzxmBL8VGDga0YrI8Tpyo102LmPcVVCABnOv5wOwgyVYU7ND5/kzDvKH4rYhDe/zgSMjmS/b9GqRbAo2E83H//8tQOvXqmgP4r+/9DL//M01PRXXZ/+UQGdefnke9fF0Fyqkost/RSPRrHGzmOByLHl+w1LlzjJzpDU5Dt7Y/3Y83/YSpWQZrCY2MeftYb50l99q0ou2VJDeHEej/cQNS3byLyfazj6/2af//PI7VlfrM3/83H19P/63aCc2ADrv00Cn58ebTo8S1fx9F///g2Q2YQvMwAAA=");
+}
 .flap {
-  background: url("assets/envelope.jpg") center / cover no-repeat, #f3eee2;
+  background: var(--env-ph) center / cover no-repeat, #f3eee2;
 }
+/* the sharp photo fades in over the blurred copy once it has downloaded (script.js adds .env-ready) */
+.flap::before {
+  content: ""; position: absolute; inset: 0;
+  background: url("assets/envelope.jpg") center / cover no-repeat;
+  opacity: 0; transition: opacity .6s ease;
+}
+.env-ready .flap::before { opacity: 1; }
+.env-instant .flap::before { transition: none; } /* photo arrived before the page appeared: no fade needed */
+.flap::after { content: ""; position: absolute; inset: 0; } /* per-flap light and shade, above the photo */
 /* light comes from the top: top flap brightest, bottom flap in soft shade */
-.flap-wrap.top .flap    { background-image: linear-gradient(rgba(255, 255, 255, .10), rgba(255, 255, 255, 0)), url("assets/envelope.jpg"); }
-.flap-wrap.left .flap,
-.flap-wrap.right .flap  { background-image: linear-gradient(rgba(90, 70, 40, .04), rgba(90, 70, 40, .04)), url("assets/envelope.jpg"); }
-.flap-wrap.bottom .flap { background-image: linear-gradient(rgba(90, 70, 40, .08), rgba(90, 70, 40, .02)), url("assets/envelope.jpg"); }
-.flap-wrap.top .flap, .flap-wrap.left .flap, .flap-wrap.right .flap, .flap-wrap.bottom .flap {
-  background-size: cover; background-position: center;
-}
+.flap-wrap.top .flap::after    { background: linear-gradient(rgba(255, 255, 255, .10), rgba(255, 255, 255, 0)); }
+.flap-wrap.left .flap::after,
+.flap-wrap.right .flap::after  { background: rgba(90, 70, 40, .04); }
+.flap-wrap.bottom .flap::after { background: linear-gradient(rgba(90, 70, 40, .08), rgba(90, 70, 40, .02)); }
 /* crisper fold edges */
 .flap-wrap { filter: drop-shadow(0 0 1px rgba(80, 62, 35, .35)) drop-shadow(0 3px 8px rgba(80, 62, 35, .16)); }
 
 /* ---------- Wax seal photo ---------- */
 .seal { width: clamp(128px, 36vw, 168px); filter: drop-shadow(0 8px 10px rgba(70, 45, 10, .28)); }
+.seal { background: var(--seal-ph) center / contain no-repeat; } /* blurred seal until the photo loads */
 .seal-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .tap-hint { color: #6b604b; }
 

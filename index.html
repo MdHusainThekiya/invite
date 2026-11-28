@@ -7,6 +7,7 @@
   <title>Nikah Invitation</title>
   <meta name="description" content="You are invited to our Nikah" />
   <meta name="theme-color" content="#efe9db" />
+  <style>html, body { background: #efe9db; }</style>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -28,6 +29,17 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="preload" as="image" href="assets/envelope.jpg" />
   <link rel="preload" as="image" href="assets/seal.webp" />
+  <!-- Envelope photo: if it arrives before the page first appears (fast or cached), show it straight away;
+       if it's slower, fade it in over the blurred copy. See .env-ready / .env-instant in style.css -->
+  <script>(function () {
+    var i = new Image();
+    i.onload = i.onerror = function () {
+      var r = document.documentElement, painted = performance.getEntriesByType && performance.getEntriesByType("paint").length;
+      if (!painted) r.classList.add("env-instant");
+      r.classList.add("env-ready");
+    };
+    i.src = "assets/envelope.jpg";
+  })();</script>
 
   <!-- Visit counter (goatcounter.com, no cookies): this page is counted as "/" -->
   <script>window.goatcounter = { path: () => "/" };</script>
@@ -235,7 +247,7 @@
   </button>
 
   <!-- Background music: put a file at assets/music.mp3 (button hides itself if missing) -->
-  <audio id="music" src="assets/music.mp3" loop preload="auto"></audio>
+  <audio id="music" src="assets/music.mp3" loop preload="none"></audio>
   <button class="music-btn" id="musicBtn" aria-label="Pause music" hidden>
     <svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
     <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
